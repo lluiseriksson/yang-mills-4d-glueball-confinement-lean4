@@ -1,0 +1,1 @@
+'YangMills.OS.SpatialGraph.sun_3d_static_potential' depends on axioms: [propext, Classical.choice, Quot.sound]

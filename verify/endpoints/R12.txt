@@ -1,0 +1,1 @@
+'YangMills.OS.SpatialGraph.sun_3d_temporal_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

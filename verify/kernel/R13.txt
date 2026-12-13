@@ -1,0 +1,353 @@
+Lean 4.29.0-rc6 [YangMills.OS.WilsonGlueballOS, YangMills.OS.WilsonGlueballEdge, YangMills.OS.OSVectorLaplace]
+83 required theorems, 229 modules, 5897 declaration entries
+axioms: propext, Classical.choice, Quot.sound
+kernel replay: 5884 distinct constants, 15 unsafe/partial skipped
+module YangMills.ClayCore.SchurDiagPhase
+module YangMills.ClayCore.SchurEntryOffDiag
+module YangMills.ClayCore.SchurEntryOrthogonality
+module YangMills.ClayCore.SchurL25
+module YangMills.ClayCore.SchurMomentVanishing
+module YangMills.ClayCore.SchurNormOne
+module YangMills.ClayCore.SchurNormSquared
+module YangMills.ClayCore.SchurOffDiagonal
+module YangMills.ClayCore.SchurPhysicalBridge
+module YangMills.ClayCore.SchurTwoSitePhase
+module YangMills.ClayCore.SchurZeroMean
+module YangMills.ClayCore.WilsonLine
+module YangMills.KP.Basic
+module YangMills.KP.Cluster
+module YangMills.KP.ClusterTail
+module YangMills.KP.ClusterWeight
+module YangMills.KP.Convergence
+module YangMills.KP.Criterion
+module YangMills.KP.Expansion
+module YangMills.KP.KPBound
+module YangMills.KP.MayerInversion
+module YangMills.KP.PenroseBFS
+module YangMills.KP.PenroseFiber
+module YangMills.KP.PenrosePrep
+module YangMills.KP.PenroseScheme
+module YangMills.KP.PinnedCluster
+module YangMills.KP.SharpKP
+module YangMills.KP.SharpMajorant
+module YangMills.KP.SharpShell
+module YangMills.KP.Ursell
+module YangMills.KP.WalkBound
+module YangMills.L0_Lattice.FiniteLattice
+module YangMills.L0_Lattice.FiniteLatticeGeometryInstance
+module YangMills.L0_Lattice.GaugeConfigurations
+module YangMills.L0_Lattice.GaugeInvariance
+module YangMills.L0_Lattice.SU2Basic
+module YangMills.L0_Lattice.WilsonAction
+module YangMills.L1_GibbsMeasure.CenterInvariance
+module YangMills.L1_GibbsMeasure.ClusterGeometry
+module YangMills.L1_GibbsMeasure.ConnectedEntropy
+module YangMills.L1_GibbsMeasure.GibbsMeasure
+module YangMills.L1_GibbsMeasure.LatticePolymerSystem
+module YangMills.L1_GibbsMeasure.PolymerExpansion
+module YangMills.L1_GibbsMeasure.PolymerFactorization
+module YangMills.L1_GibbsMeasure.PolymerRepresentation
+module YangMills.L1_GibbsMeasure.SUNSelectionRule
+module YangMills.L1_GibbsMeasure.TwoPlaquetteCorrelator
+module YangMills.L1_GibbsMeasure.WeightedGas
+module YangMills.L1_GibbsMeasure.WilsonObservable
+module YangMills.OS.CorrelationMass
+module YangMills.OS.DenseClustering
+module YangMills.OS.DenseTranslations
+module YangMills.OS.HankelTransfer
+module YangMills.OS.OSComplexification
+module YangMills.OS.OSFaithfulGap
+module YangMills.OS.OSFractional
+module YangMills.OS.OSHilbertSpace
+module YangMills.OS.OSJointCluster
+module YangMills.OS.OSJointEvolution
+module YangMills.OS.OSKernelCompletion
+module YangMills.OS.OSRealEnergy
+module YangMills.OS.OSRealStep
+module YangMills.OS.OSRealTranslations
+module YangMills.OS.OSSemigroup
+module YangMills.OS.OSSpatial
+module YangMills.OS.OSSpatialMassGap
+module YangMills.OS.OSSpectralGap
+module YangMills.OS.OSStone
+module YangMills.OS.OSTimeEvolution
+module YangMills.OS.OSUpperEnergy
+module YangMills.OS.OSVectorLaplace
+module YangMills.OS.OSVectorMeasure
+module YangMills.OS.PhysicalWilsonCylinder
+module YangMills.OS.PhysicalWilsonCylinderMeasure
+module YangMills.OS.PhysicalWilsonSquare
+module YangMills.OS.PlaquetteHaar
+module YangMills.OS.PositiveMoments
+module YangMills.OS.PositiveMomentsUnique
+module YangMills.OS.SharpBridge
+module YangMills.OS.SliceGram
+module YangMills.OS.SliceGround
+module YangMills.OS.SliceKernel
+module YangMills.OS.SlicePerron
+module YangMills.OS.SliceStrict
+module YangMills.OS.SpatialGraph
+module YangMills.OS.TemporalClusters
+module YangMills.OS.TemporalGap
+module YangMills.OS.TransferGap
+module YangMills.OS.TwoTransporterHaarProjection
+module YangMills.OS.VacuumChain
+module YangMills.OS.WilsonAreaDecay
+module YangMills.OS.WilsonAreaLaw
+module YangMills.OS.WilsonAverages
+module YangMills.OS.WilsonAxis
+module YangMills.OS.WilsonBoundary
+module YangMills.OS.WilsonBoundaryDecay
+module YangMills.OS.WilsonBoundaryEstimate
+module YangMills.OS.WilsonBoundaryTests
+module YangMills.OS.WilsonCenterCuts
+module YangMills.OS.WilsonCharge
+module YangMills.OS.WilsonClusterSwap
+module YangMills.OS.WilsonComplexCorrelation
+module YangMills.OS.WilsonComplexDecay
+module YangMills.OS.WilsonConfinement
+module YangMills.OS.WilsonCreutzBounds
+module YangMills.OS.WilsonCutLocal
+module YangMills.OS.WilsonCutSwap
+module YangMills.OS.WilsonCylinderCut
+module YangMills.OS.WilsonCylinderLoop
+module YangMills.OS.WilsonCylinderOS
+module YangMills.OS.WilsonCylinderTransfer
+module YangMills.OS.WilsonDLR
+module YangMills.OS.WilsonDLRKernel
+module YangMills.OS.WilsonDLRLimit
+module YangMills.OS.WilsonDLRPlaquette
+module YangMills.OS.WilsonDLRSpatial
+module YangMills.OS.WilsonEuclideanOS
+module YangMills.OS.WilsonExterior
+module YangMills.OS.WilsonField
+module YangMills.OS.WilsonFrameAverage
+module YangMills.OS.WilsonFrames
+module YangMills.OS.WilsonGaugeNull
+module YangMills.OS.WilsonGlueballEdge
+module YangMills.OS.WilsonGlueballOS
+module YangMills.OS.WilsonGlueballSpectrum
+module YangMills.OS.WilsonGraphEnergy
+module YangMills.OS.WilsonGraphKernel
+module YangMills.OS.WilsonGraphPath
+module YangMills.OS.WilsonGraphTransfer
+module YangMills.OS.WilsonGraphWindows
+module YangMills.OS.WilsonHaarGap
+module YangMills.OS.WilsonHalfSpace
+module YangMills.OS.WilsonHypercubic
+module YangMills.OS.WilsonIncidentVariance
+module YangMills.OS.WilsonInfiniteEvolution
+module YangMills.OS.WilsonInfiniteLattice
+module YangMills.OS.WilsonInfiniteOS
+module YangMills.OS.WilsonInteractions
+module YangMills.OS.WilsonInterior
+module YangMills.OS.WilsonLimitEnergy
+module YangMills.OS.WilsonLimitPlaquette
+module YangMills.OS.WilsonLimitStates
+module YangMills.OS.WilsonLimitStrict
+module YangMills.OS.WilsonLimitTransfer
+module YangMills.OS.WilsonLimitWindows
+module YangMills.OS.WilsonLinkReflection
+module YangMills.OS.WilsonLinkTilt
+module YangMills.OS.WilsonLocalGram
+module YangMills.OS.WilsonLocalLaw
+module YangMills.OS.WilsonLocalSupport
+module YangMills.OS.WilsonLocalUniqueness
+module YangMills.OS.WilsonLoopBounds
+module YangMills.OS.WilsonLoopSpectrum
+module YangMills.OS.WilsonMassComparison
+module YangMills.OS.WilsonMixing
+module YangMills.OS.WilsonMonomial
+module YangMills.OS.WilsonOSCluster
+module YangMills.OS.WilsonOSPair
+module YangMills.OS.WilsonOSPlaquette
+module YangMills.OS.WilsonOpenMoments
+module YangMills.OS.WilsonOpenTransfer
+module YangMills.OS.WilsonPathCut
+module YangMills.OS.WilsonPathTranslations
+module YangMills.OS.WilsonPeriodicDLR
+module YangMills.OS.WilsonPlaquetteBound
+module YangMills.OS.WilsonPlaquetteGap
+module YangMills.OS.WilsonPlaquetteMean
+module YangMills.OS.WilsonPlaquetteRate
+module YangMills.OS.WilsonRectangle
+module YangMills.OS.WilsonRectangleLaw
+module YangMills.OS.WilsonRectangleLegs
+module YangMills.OS.WilsonRectangleLower
+module YangMills.OS.WilsonRectangleMoments
+module YangMills.OS.WilsonRectangleSymmetry
+module YangMills.OS.WilsonReflectionLaw
+module YangMills.OS.WilsonReplica
+module YangMills.OS.WilsonSeparation
+module YangMills.OS.WilsonSiteAction
+module YangMills.OS.WilsonSlab
+module YangMills.OS.WilsonSlopes
+module YangMills.OS.WilsonSpaceTimeDecay
+module YangMills.OS.WilsonSpatialCube
+module YangMills.OS.WilsonSpatialRate
+module YangMills.OS.WilsonSpatialTorus
+module YangMills.OS.WilsonSpecification
+module YangMills.OS.WilsonSquareCorrelation
+module YangMills.OS.WilsonSquarePath
+module YangMills.OS.WilsonSquareSlice
+module YangMills.OS.WilsonSquareSpectrum
+module YangMills.OS.WilsonSquareTransfer
+module YangMills.OS.WilsonStaticPotential
+module YangMills.OS.WilsonStationary
+module YangMills.OS.WilsonStringTension
+module YangMills.OS.WilsonStrongLimit
+module YangMills.OS.WilsonTaxicab
+module YangMills.OS.WilsonTemporalConvexity
+module YangMills.OS.WilsonTemporalReflection
+module YangMills.OS.WilsonTemporalTransfer
+module YangMills.OS.WilsonThermoLimit
+module YangMills.OS.WilsonTiltSeries
+module YangMills.OS.WilsonTimeDifferences
+module YangMills.OS.WilsonTimeMirror
+module YangMills.OS.WilsonTorusAction
+module YangMills.OS.WilsonTorusOS
+module YangMills.OS.WilsonTorusPeriods
+module YangMills.OS.WilsonTorusTranslations
+module YangMills.OS.WilsonTwoSided
+module YangMills.OS.WilsonUniformGap
+module YangMills.OS.WilsonUniqueness
+module YangMills.OS.WilsonVolumeBall
+module YangMills.OS.WilsonVolumeRate
+module YangMills.OS.WilsonWindows
+module YangMills.OS.WilsonWords
+module YangMills.P8_PhysicalGap.SUN_Compact
+module YangMills.P8_PhysicalGap.SUN_StateConstruction
+module YangMills.Paper.ClusteringToGap
+module YangMills.Paper.MassGapAssembly
+module YangMills.Paper.UVSummation
+module YangMills.RG.ConcreteGaugeRGFidelity
+module YangMills.RG.ConcreteGaugeRGStep
+module YangMills.RG.CorrelatorBridge
+module YangMills.RG.CorrelatorBridgeProvenance
+module YangMills.RG.CouplingFlow
+module YangMills.RG.CouplingFlowBridge
+module YangMills.RG.MarginalCoupling
+module YangMills.RG.MarginalUVMassGap
+module YangMills.RG.PolymerRemainder
+module YangMills.RG.SingleScaleUVDecay
+module YangMills.RG.UVMassGap
+skip YangMills.OS.IsWalk._unsafe_rec
+skip YangMills.OS.Slice.power._unsafe_rec
+skip YangMills.OS.SpatialGraph.Thermo.Walks._unsafe_rec
+skip YangMills.OS.SpatialGraph.Thermo.inward._unsafe_rec
+skip YangMills.OS.SpatialGraph.Thermo.outward._unsafe_rec
+skip YangMills.OS.SpatialGraph.Thermo.straight._unsafe_rec
+skip YangMills.OS.SpatialGraph.Thermo.transport._unsafe_rec
+skip YangMills.OS.SpatialGraph.hol._unsafe_rec
+skip YangMills.OS.SpatialGraph.last._unsafe_rec
+skip YangMills.OS.SpatialGraph.pathLog._unsafe_rec
+skip YangMills.OS.SpatialGraph.timeProduct._unsafe_rec
+skip YangMills.OS.WilsonSlab.Cube.last._unsafe_rec
+skip YangMills.OS.WilsonSlab.Cube.pathLog._unsafe_rec
+skip YangMills.OS.timeDifference._unsafe_rec
+skip YangMills.RG.towerSize._unsafe_rec
+type constant YangMills.OS.Color
+type constant YangMills.OS.Hankel.Data
+type constant YangMills.OS.Hankel.Data.cov
+type constant YangMills.OS.Hankel.Sector
+type constant YangMills.OS.Hankel.Test
+type constant YangMills.OS.Hankel.advance
+type constant YangMills.OS.Hankel.instInnerProductSpaceRealTest
+type constant YangMills.OS.Hankel.instSeminormedAddCommGroupTest
+type constant YangMills.OS.Hankel.source
+type constant YangMills.OS.HankelPositive
+type constant YangMills.OS.Lattice
+type constant YangMills.OS.OSData
+type constant YangMills.OS.OSData.B
+type constant YangMills.OS.OSHilbert
+type constant YangMills.OS.OSPreHilbert
+type constant YangMills.OS.PositiveMoments
+type constant YangMills.OS.RealStep.Tests
+type constant YangMills.OS.RealStep.instAddCommGroupTests
+type constant YangMills.OS.RealStep.instModuleComplexTests
+type constant YangMills.OS.ReflectedDecay
+type constant YangMills.OS.Slice.Space
+type constant YangMills.OS.Slice.spaceComplete
+type constant YangMills.OS.SpatialGraph
+type constant YangMills.OS.SpatialGraph.E
+type constant YangMills.OS.SpatialGraph.Hilbert
+type constant YangMills.OS.SpatialGraph.Hilbert._proof_1
+type constant YangMills.OS.SpatialGraph.Hilbert._proof_2
+type constant YangMills.OS.SpatialGraph.Hilbert._proof_3
+type constant YangMills.OS.SpatialGraph.Hilbert._proof_4
+type constant YangMills.OS.SpatialGraph.Hilbert._proof_5
+type constant YangMills.OS.SpatialGraph.Thermo.ConcaveCost
+type constant YangMills.OS.SpatialGraph.Thermo.Config
+type constant YangMills.OS.SpatialGraph.Thermo.DLR
+type constant YangMills.OS.SpatialGraph.Thermo.EuclideanOS
+type constant YangMills.OS.SpatialGraph.Thermo.Exhausts
+type constant YangMills.OS.SpatialGraph.Thermo.GlueballSpectrum
+type constant YangMills.OS.SpatialGraph.Thermo.Hypercubic
+type constant YangMills.OS.SpatialGraph.Thermo.Letter
+type constant YangMills.OS.SpatialGraph.Thermo.Limit
+type constant YangMills.OS.SpatialGraph.Thermo.Point
+type constant YangMills.OS.SpatialGraph.Thermo.Reconstruction
+type constant YangMills.OS.SpatialGraph.Thermo.Reconstruction.excitation
+type constant YangMills.OS.SpatialGraph.Thermo.Reconstruction.space
+type constant YangMills.OS.SpatialGraph.Thermo.Reconstruction.step
+type constant YangMills.OS.SpatialGraph.Thermo.Reconstruction.system
+type constant YangMills.OS.SpatialGraph.Thermo.Space
+type constant YangMills.OS.SpatialGraph.Thermo.TemporalConfinement
+type constant YangMills.OS.SpatialGraph.Thermo.TimeLinks
+type constant YangMills.OS.SpatialGraph.Thermo.areaEndpoint
+type constant YangMills.OS.SpatialGraph.Thermo.areaEndpoint_pos
+type constant YangMills.OS.SpatialGraph.Thermo.areaRate
+type constant YangMills.OS.SpatialGraph.Thermo.covarianceℂ
+type constant YangMills.OS.SpatialGraph.Thermo.footprint
+type constant YangMills.OS.SpatialGraph.Thermo.gibbs
+type constant YangMills.OS.SpatialGraph.Thermo.glueballEdge
+type constant YangMills.OS.SpatialGraph.Thermo.glueballMass
+type constant YangMills.OS.SpatialGraph.Thermo.glueballMassBound
+type constant YangMills.OS.SpatialGraph.Thermo.lengthBound
+type constant YangMills.OS.SpatialGraph.Thermo.meanℂ
+type constant YangMills.OS.SpatialGraph.Thermo.mixedSquare
+type constant YangMills.OS.SpatialGraph.Thermo.outside
+type constant YangMills.OS.SpatialGraph.Thermo.plaquetteCov
+type constant YangMills.OS.SpatialGraph.Thermo.plaquetteMean
+type constant YangMills.OS.SpatialGraph.Thermo.prefactor
+type constant YangMills.OS.SpatialGraph.Thermo.probe
+type constant YangMills.OS.SpatialGraph.Thermo.spatialPlaquette
+type constant YangMills.OS.SpatialGraph.Thermo.staticLoop
+type constant YangMills.OS.SpatialGraph.Thermo.stringTension
+type constant YangMills.OS.SpatialGraph.Thermo.stringTensionBound
+type constant YangMills.OS.SpatialGraph.Thermo.tensionLoss
+type constant YangMills.OS.SpatialGraph.Thermo.torusProbe
+type constant YangMills.OS.SpatialGraph.Thermo.volume
+type constant YangMills.OS.SpatialGraph.Thermo.wilsonWord
+type constant YangMills.OS.SpatialGraph.clusterRate
+type constant YangMills.OS.SpatialGraph.invariant
+type constant YangMills.OS.SpatialGraph.load
+type constant YangMills.OS.SpatialGraph.observable
+type constant YangMills.OS.SpatialGraph.torus
+type constant YangMills.OS.SpatialGraph.transfer
+type constant YangMills.OS.SpatialGraph.vacuum
+type constant YangMills.OS.SpatialGraph.μ
+type constant YangMills.OS.SpatialOSData.toOSData
+type constant YangMills.OS.TransferGap
+type constant YangMills.OS.TwoSided.connected
+type constant YangMills.OS.TwoSided.expect
+type constant YangMills.OS.TwoSided.reflected
+type constant YangMills.OS.VacuumTransfer
+type constant YangMills.OS.VectorMeasure
+type constant YangMills.OS.WilsonCylinder.colorCountable
+type constant YangMills.OS.connCorr
+type constant YangMills.OS.correlationCost
+type constant YangMills.OS.correlationMass
+type constant YangMills.OS.effectiveMass
+type constant YangMills.OS.instAddCommGroupOSPreHilbert
+type constant YangMills.OS.instInnerProductSpaceComplexOSPreHilbert
+type constant YangMills.OS.instModuleComplexOSPreHilbert
+type constant YangMills.OS.instNormedAddCommGroupOSPreHilbert
+type constant YangMills.OS.osTransfer
+type constant YangMills.OS.osVacuum
+type constant YangMills.OS.projectedTransfer
+type constant YangMills.OS.timeDifference
+type constant YangMills.OS.traceVariance
+type constant YangMills.instBorelSpaceMatrix
+type constant YangMills.instMeasurableSpaceMatrix
+type constant YangMills.instMeasurableSpaceSUN

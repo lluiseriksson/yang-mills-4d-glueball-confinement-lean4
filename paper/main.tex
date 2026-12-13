@@ -1,0 +1,1095 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[sc]{mathpazo}
+\usepackage[scale=.88]{tgheros}
+\usepackage[scale=.90]{tgcursor}
+\usepackage{microtype,booktabs,tikz,fancyhdr,titlesec}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[textwidth=155mm,textheight=239mm,centering,headheight=15pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[pdfencoding=auto,psdextra]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\definecolor{ink}{HTML}{182F42}
+\definecolor{teal}{HTML}{006862}
+\definecolor{copper}{HTML}{9C4322}
+\definecolor{muted}{HTML}{41596E}
+\definecolor{wash}{HTML}{EAF4F2}
+\newcommand{\papertitle}{String tension and the plaquette spectrum at strong coupling in four dimensions}
+\title{\papertitle}
+\author{Lluís Eriksson}
+\date{}
+\hypersetup{colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={\papertitle},pdfauthor={Lluís Eriksson},
+  pdfsubject={Rectangular Wilson loops and a connected glueball channel in Lean 4}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Lluís Eriksson}
+\fancyhead[R]{\small\sffamily\color{muted}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyfoot[C]{\small\sffamily\color{muted}\thepage}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\sffamily\color{teal}\thesection}{.65em}{}
+\titlespacing{\section}{0pt}{1.2ex}{1ex}
+\linespread{1.19}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcounter{statement}
+\newcommand{\thm}[2]{\par\addvspace{7pt}\refstepcounter{statement}\label{th:#1}%
+\noindent\textbf{\color{ink}Theorem \thestatement\enspace #2.}\enspace\ignorespaces}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent{\color{teal}\sffamily\bfseries #1}\enspace\ignorespaces}
+\newcommand{\pf}{\par\noindent\emph{Proof.}\enspace\ignorespaces}
+\newcommand{\done}{\unskip\nobreak\hfill\(\color{teal}\square\)\par}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\G}{\mathrm{SU}(k)}
+\newcommand{\su}{\mathrm{SU}(3)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\bmax}{\beta_*}
+\newcommand{\tens}{\tau_\mu}
+\newcommand{\eff}{m_{\mathrm{eff}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS\quad / \quad LATTICE GAUGE THEORY}\par
+\vspace{7pt}
+\noindent{\fontsize{23}{26}\selectfont\bfseries\color{ink}String tension and the plaquette spectrum\\at strong coupling in four dimensions\par}
+\vspace{8pt}
+\noindent{\large Lluís Eriksson}\par
+\noindent{\small\color{muted}Östersund, Sweden\enspace\textperiodcentered\enspace
+\href{mailto:editor@airr.science}{\nolinkurl{editor@airr.science}}}\par
+\vspace{6pt}\hrule\vspace{4pt}
+\begin{abstract}
+\noindent
+For the pure $\G$ Wilson theory on $\ZZ^3\times\ZZ$ we prove results
+on two spectral edges in a single infinite-volume state. The lattice
+spacing is fixed, $k\ge2$ and $0<\beta\le\frac14\log(393/392)$, with
+the real fundamental trace divided by $k$ in the action. Every
+rectangular mean $w(R,T)$ is real and lies between $p^{RT}$ and
+$(6\beta/\log2)^{RT}$, where $p=w(1,1)>0$. Temporal reflection gives a
+positive transfer at each width. Its norm is $e^{-V(R)}$, where both
+the time-averaged and the adjacent-time estimators converge to the
+static quark--antiquark potential $V(R)$. The cost per unit area tends to a string
+tension of at least five as both lengths grow independently. In
+$\su$ the width-one Creutz ratio is at least $\log(26/25)$ at every
+time. For a centered spatial plaquette we identify the exact decay
+rate with the bottom of its energy support and prove a lower bound of
+$\log2$. The weight at this edge determines the critical lower
+prefactor. The proofs are formalized in Lean~4.
+\end{abstract}
+
+\section{Two questions about exponential decay}
+How much can an area upper bound tell us about the cost of separating
+two external sources? A bound on the modulus leaves open the sign of
+the loop, the finiteness of its logarithm and the existence of an
+asymptotic slope. In the Wilson state of \cite{area}, a single nonzero
+square suffices to address all three issues. The key is to transport
+the endpoint colors of an open spatial path through the time layers
+before averaging them.
+
+For a local plaquette fluctuation there is a different question.
+A spectral gap gives a decay estimate, but which energy does this
+particular fluctuation see? We determine it from the ordinary limit of
+a ratio of connected correlations. The argument allows a continuous
+spectral edge. It also explains why the limiting exponential can be a
+sharp upper envelope even when every positive lower prefactor at the
+same exponent fails.
+
+\head{Scope}
+All rates are in lattice units. We keep the coupling in the stated
+strong-coupling interval throughout. Weak coupling, a continuum limit
+and the Clay Yang--Mills mass gap problem remain open here.
+
+\newpage
+\section{Main result and conventions}
+Let $G=\G$ with $k\ge2$. The sites are $x\in\ZZ^3\times\ZZ$ and the
+positive directions are $0,1,2$ and time. Assign $U_i(x)\in G$ to
+each positive link. The step from $x$ to $x-e_i$ uses
+$U_i(x-e_i)^{-1}$. Multiply matrices in traversal order. Write
+\[
+ h(g)=k^{-1}\re\tr g,\qquad
+ U_{ij}(x)=U_i(x)U_j(x+e_i)U_i(x+e_j)^{-1}U_j(x)^{-1}.
+\]
+Each unoriented elementary face contributes $\beta h(U_{ij}(x))$
+once to the log density relative to product Haar probability. Put
+\begin{equation}\label{eq:window}
+ 0<\beta\le\bmax=\tfrac14\log(393/392),\qquad
+ q=\frac{6\beta}{\log2},\qquad \sigma(\beta)=-\log q .
+\end{equation}
+Use $\mu$ for the unique Gibbs law, constructed below. For
+$R,T\in\NN=\{0,1,\ldots\}$ let $w(R,T)$ be the expectation of the
+\emph{complex} trace divided by $k$ around a coordinate rectangle
+traversed in directions $+i,+j,-i,-j$ with side lengths $R,T$.
+Write $p=\re w(1,1)$. Let $P_n=h(U_{01}((0,n)))$ at the spatial
+origin and $C(n)=\mu[P_0P_n]-\mu[P_0]\mu[P_n]$.
+
+\thm{main}{Confinement and the plaquette channel}
+On this same law the following hold.
+\begin{align}
+ &\im w(R,T)=0,\qquad 0<p^{RT}\le w(R,T)\le q^{RT},\label{eq:mainW}\\
+ &V(R)=\lim_{T\to\infty}\frac{-\log w(R,T)}T
+ =\lim_{T\to\infty}-\log\frac{w(R,T+1)}{w(R,T)},\label{eq:mainV}\\
+ &\tens=\lim_{R\to\infty}\frac{V(R)}R
+ =\lim_{R,T\to\infty}\frac{-\log w(R,T)}{RT},
+ \qquad 5\le\sigma(\beta)\le\tens\le-\log p .\label{eq:mainTau}
+\end{align}
+The joint limit uses the product order. The largest spectral value
+of the positive shift constructed from the width-$R$ moments is
+$e^{-V(R)}$. For the centered spatial plaquette there is a finite
+positive energy measure $\rho$ satisfying
+\begin{align}
+ C(n)&=\int e^{-nE}\,d\rho(E)>0,\nonumber\\
+ m_G&=\min\supp\rho=\lim_{n\to\infty}\frac{-\log C(n)}n
+       =\lim_{n\to\infty}-\log\frac{C(n+1)}{C(n)}\ge\log2 .\label{eq:mainG}
+\end{align}
+In particular all displayed limits are finite. The finite-width
+Creutz estimates are given in Theorem~\ref{th:creutz}.
+
+\head{Interpretation}
+The Wilson source is external and fundamental. The mass $m_G$ is
+the exact rate for the specified local observable, with no spatial
+sum or spin projection. We make no assertion of an isolated particle
+pole or of equality to the lowest energy over all nonvacuum sectors.
+
+\newpage
+\section{Relation to the area law}
+Wilson introduced the lattice confinement criterion \cite{wilson}.
+Osterwalder and Seiler proved physical positivity and a strong-coupling
+confinement bound \cite{os78}. The transfer matrix and constructive
+background are developed in \cite{luscher,seiler}. Bachas's concavity
+theorem \cite{bachas} is the natural precedent for the shape of the
+potential. Four-loop combinations enter numerical work on the string
+tension \cite{creutz}. The different question of a one-particle pole
+in strong-coupling plaquette correlations was studied by Schor
+\cite{schor}. Here the spectral information comes from moments at a
+fixed spatial location.
+
+The preceding paper \cite{area} supplies the unique Wilson probability,
+the stationary periodic approximation, the physical reflection
+construction and the upper bound in \eqref{eq:mainW}. We give the
+arguments needed for those inputs below. Our contribution is the
+quantitative passage from these inputs to two ordinary potential
+limits, a joint tension limit, finite Creutz bounds and the exact
+spectral edges, with formal proofs on the same probability space.
+The constants specify a sufficient window. We claim no optimality for the
+window or for the physical rate bounds.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth,thick]
+\node[fill=wash,inner sep=6pt] (a) at (0,0) {Wilson Gibbs law $\mu$};
+\node[align=center] (b) at (-3.35,-1.45) {Transported open path\\$w(R,T)$};
+\node[align=center] (c) at (3.35,-1.45) {Centered closed square\\$C(n)$};
+\node[align=center,text=teal] (d) at (-3.35,-3) {Width-$R$ shift\\$\max\spec S_R=e^{-V(R)}$};
+\node[align=center,text=copper] (e) at (3.35,-3) {Physical vector measure\\$\max\supp\nu=e^{-m_G}$};
+\draw[->,teal] (a.south west) -- (b.north);
+\draw[->,copper] (a.south east) -- (c.north);
+\draw[->,teal] (b)--(d);
+\draw[->,copper] (c)--(e);
+\end{tikzpicture}
+\par\small\emph{Figure 1.} One field law gives two different constructions of time evolution.
+\end{center}
+\head{Plan of proof}
+First we obtain the Gibbs law from spatial tori with infinite time.
+A one-link cancellation gives the area bound and a quantitative seed
+for the opposite inequality. Reflection of open transporters then
+controls ratios at all time separations. A discrete slope lemma gives
+\eqref{eq:mainV} and \eqref{eq:mainTau}. For the second branch of
+Figure~1 we work directly with the physical Osterwalder--Schrader
+(OS) space \cite{os}. A uniform transfer estimate removes the volume
+factor before taking the limit. Finally we use the scalar spectral
+measure to prove \eqref{eq:mainG} and compare the two rates.
+
+The sequence variable in each limit is integral. Quotients with a
+length in the denominator are used only for positive lengths. All
+logarithms are natural.
+
+\newpage
+\section{The Gibbs state and its symmetries}\label{sec:law}
+For a finite set of positive links $\Lambda$ and fixed exterior $u$,
+let $\gamma_\Lambda^u$ have density
+\begin{equation}\label{eq:dlr}
+ (Z_\Lambda^u)^{-1}
+ \exp\left(\beta\sum_{f\,:\, f\cap\Lambda\ne\varnothing}h(U_f)\right)
+ \prod_{\ell\in\Lambda}dU_\ell
+\end{equation}
+in the interior, where $dU$ is Haar probability. Here $f$ denotes the
+set of stored links of a face, and either orientation gives the same
+score. The Dobrushin--Lanford--Ruelle (DLR) equations prescribe
+\eqref{eq:dlr} conditionally on the exterior. Grouping the four
+outgoing links of a site into a block gives the formulation used in
+Lean. A sum over all face bases whose stencil meets a block may also
+include exterior terms, which cancel in normalization. Conversely,
+conditioning inside a union of blocks gives the link formulation for
+every subset by Fubini.
+
+\thm{law}{Unique field}
+There exists a unique DLR probability $\mu$. It is invariant under
+translations, signed axis permutations and vertex gauge transformations.
+\pf
+The configuration space is a countable product of compact metric
+spaces. Along an exhaustion, finite specifications with arbitrary
+fixed exteriors have weak limit points. For a fixed finite set,
+resampling a continuous function gives a continuous function by
+compactness and positivity of the denominator. The resampling
+identity holds in every larger volume by cancellation of the
+unchanged face factors. It passes to any limit point, also with a
+continuous exterior multiplier. Density and a monotone class
+argument give the conditional identity.
+
+Here is a short uniqueness argument using single links. Changing a
+neighbor in one face changes its contribution to the conditional log
+weight by at most $2\beta$. The normalized density ratio is at most
+$e^{4\beta}$, so the total variation distance is at most
+$d=e^{4\beta}-1$. Change the six face terms one at a time. Each
+term has three other links, hence the sum of influence bounds is
+$\alpha=18d\le18/392<1$.
+
+Couple two specifications on $\Lambda$ with different exteriors.
+Start with independent samples and repeatedly sweep the interior,
+updating each link once by maximal coupling of its two conditional
+densities (use their pointwise minimum for the common draw). Each
+marginal stays stationary. At an update the disagreement probability
+is at most $d$ times the sum over the eighteen neighboring occurrences.
+Distance counts steps between links in a common face. After $j$ sweeps
+each link at distance at least $j$ from the exterior has disagreement
+probability at most $\alpha^j$. Indeed its neighbors have the previous
+bound throughout the last sweep, by induction, including after any
+further updates. For a fixed local test take a union bound over its
+support and send the boundary away. Integrating over the exteriors
+of any two DLR laws gives identical expectations. Local continuous
+tests determine the law. Each stated symmetry preserves Haar and
+the face scores, allowing inversion and conjugation of holonomies.
+It therefore preserves the unique law.\done
+
+\newpage
+\section{The finite transfer with endpoint colors}\label{sec:finite}
+On the spatial torus $(\ZZ/N\ZZ)^3$, $N\ge2$, write $X$ for a slice
+of spatial links, $s(X)$ for its sum of spatial face scores and $a$
+for a layer of temporal links, one per vertex. A vertex field acts by
+$(a\cdot Y)_e=a_xY_ea_y^{-1}$ for $e=(x,y)$. Define the kernel
+\[
+ K(X,Y)=\exp\left\{\tfrac{\beta}{2}(s(X)+s(Y))
+                 +\beta\sum_e h(X_eY_e^{-1})\right\}.
+\]
+Thus $K(X,a\cdot Y)$ supplies the mixed squares with the prescribed
+time links. Use slice product Haar for the real $L^2$ pairing.
+
+\thm{paths}{Stationary windows}
+There is a positive symmetric contraction $S=K/\lambda$ with
+$S\psi=\psi$ for a strictly positive gauge-invariant unit vector
+$\psi$. The stationary windows of length $T$ have densities
+\begin{equation}\label{eq:path}
+ \psi(X_0)\prod_{t=0}^{T-1} S(X_t,a_t\cdot X_{t+1})\,\psi(X_T)
+\end{equation}
+relative to independent slice and frame Haar probabilities. Read
+periodically in space, the laws tend weakly to $\mu$ as $N\to\infty$.
+\pf
+The mixed exponent is a sum of products of matching real and imaginary
+matrix coordinates with coefficient $\beta/k$. Its exponential is
+positive semidefinite by expansion in tensor powers, with uniform
+convergence. Spatial dressing multiplies both variables by the same
+positive factor. The resulting continuous symmetric kernel is compact
+as an operator and strictly positive pointwise. Its norm $\lambda>0$
+is an eigenvalue. Absolute value preserves or improves the maximizing
+Rayleigh quotient, strictly improving it for a function of both signs
+on sets of positive measure. The eigenfunction equation gives a
+continuous positive representative. Orthogonality now precludes a
+second independent top eigenvector. Simultaneous gauge invariance gives
+the stated invariance of $\psi$ by uniqueness.
+
+Integrating out either end of \eqref{eq:path} shortens the window by
+Haar invariance, symmetry and $S\psi=\psi$. Its mass at $T=0$ is one.
+Consistency gives a two-sided stationary field, with no periodic time
+condition. To pass to infinite space, fix an interior link set, the
+links of all incident faces and the finite support of a test. They
+embed without unintended identifications for large $N$. Choose a time
+window extending beyond them at both ends. In its density the two
+half weights of each affected spatial face add to one full weight,
+and both Perron factors are exterior. Integrating just the interior
+variables gives the resampling identity on these tests. Every weak
+limit point therefore satisfies \eqref{eq:dlr}, first on cylinders
+then by density. Theorem~\ref{th:law} and compactness give convergence
+of the full sequence.\done
+
+\newpage
+\section{Two estimates from one-link conditioning}\label{sec:seed}
+Write $K_\ell$ for the sum of the six scores touching $\ell$, so
+$|K_\ell|\le6$. Conditioned on the other links, $U_\ell$ has density
+proportional to $e^{\beta K_\ell}$. Consequently
+\begin{equation}\label{eq:haar}
+ \mu[e^{-\beta K_\ell}F]=0\quad\text{if $H_\ell F=0$},
+ \qquad
+ \mu[F]\ge e^{-12\beta}\mu[H_\ell F]\quad(F\ge0),
+\end{equation}
+where $H_\ell$ replaces this link by Haar. The second estimate follows
+by bounding numerator and denominator separately.
+
+\thm{seed}{The unit square}
+With $v_k=\int_G h(g)^2\,dg$ one has
+\[
+ p\ge e^{-78\beta}\beta v_k>0,\qquad
+ v_3=\tfrac1{18},\qquad p\ge\beta/20\ge(26/25)q^2\quad(k=3).
+\]
+\pf
+Haar averaging kills the trace by multiplication by
+$\omega I$, $\omega=e^{2\pi\mathrm i/k}\ne1$. Continuity at the identity
+gives $v_k>0$. Take a time link and write $K=K_\ell$. Each incident
+score integrates to zero in this link, so $\mu[e^{-\beta K}K]=0$.
+By symmetry $\mu[K]=6p$. For $|u|\le6$,
+$(1-e^{-\beta u})u=\beta u^2\int_0^1e^{-s\beta u}\,ds
+\ge e^{-6\beta}\beta u^2$. Thus
+\[
+ 6p=\mu[(1-e^{-\beta K})K]\ge e^{-6\beta}\beta\mu[K^2].
+\]
+The six faces have distinct opposite time links, based one spatial
+step away in directions $\pm e_i$. For a partial sum $B$ omitting a
+face of score $b$, averaging $(B+b)^2$ over that face's opposite link
+gives $B^2+v_k$. Indeed $B$ is unchanged and the face holonomy is
+Haar. By \eqref{eq:haar} the second moment of any $j$-face sum is at
+least $e^{-12j\beta}j v_k$, inductively from $j=0$. Take $j=6$.
+
+For $k=3$ write $Z=\tr g$. Orthogonality of the irreducible fundamental
+character gives $\int |Z|^2=1$, and the center kills $\int Z^2$ since
+$\omega^2\ne1$. Now $2(\re Z)^2=|Z|^2+\re Z^2$. This gives $v_3$.
+Since $\beta\le1/1568$, we have $e^{-78\beta}\ge1-78\beta>9/10$.
+The series
+\[
+ \log2=2\sum_{j\ge0}\frac{3^{-(2j+1)}}{2j+1}
+\]
+truncated after three terms gives $\log2>600/867$. This implies $q\le(867/100)\beta$,
+and $(26/25)(867/100)^2/1568<1/20$, as required.\done
+\par
+For all $k$, the same estimates give $q<1/180$. As
+$e<11/4$ by its exponential series and $(11/4)^5<180$, this
+implies $\sigma(\beta)>5$. We retain the weaker closed bound five.
+
+\newpage
+\section{The area envelope}\label{sec:upper}
+We include the center argument of \cite{area} to fix the prefactor
+and the normalization of $\beta$. A twist multiplies selected positive
+$i$-links by $\omega I$. For a cell $c=(u,v)$ in the $i,j$ projection,
+select all such links with base $y$ satisfying $y_i=u$ and $y_j\le v$.
+A reversed crossing contributes the inverse phase. On a local test
+each twist acts through only finitely many links.
+
+\thm{upper}{Projected charges}
+For every base and pair of distinct coordinate axes,
+$|w(R,T)|\le q^{RT}$.
+\pf
+Use products $F$ of normalized word traces and their conjugates.
+They satisfy $|F|\le1$ and transform by a scalar phase for each
+single-link twist. Call a cell charged when its twist multiplies $F$
+by $\omega$. All $RT$ projected cells of the rectangle are charged,
+since each twist crosses its lower side once and misses its upper side.
+If at least one cell is charged, either $F$ vanishes identically or
+some single $i$-link $y$ has nontrivial phase on $F$. Otherwise the
+finite product implementing that cell twist on its support fixes $F$.
+Haar invariance at $y$ gives $H_y F=0$.
+
+For an $i,d$ face based at $z$ with $d\ne i$, the signed count is
+$\Id_{D_c}(z)-\Id_{D_c}(z+e_d)$ where $D_c$ is the selected set
+of bases. It vanishes unless $d=j$ and $(z_i,z_j)=c$.
+Multiplication by either orientation of its trace therefore loses
+at most one charged cell. This also covers faces off the original plane.
+
+Set $l=\log2$ and $X_z=-\beta K_z$ at any $i$-link $z$.
+Simultaneously for all such $z$, all $a\ge0$ integral and all $F$
+with at least $b$ charged cells we show
+\begin{equation}\label{eq:induct}
+ |\mu[X_z^a F]|\le l^a q^b .
+\end{equation}
+For $b=0$ use $|X_z|\le6\beta\le l$. Suppose the claim holds at $b$.
+At $b+1$, expand one factor of $X_z$ as the sum of six scores
+times $-\beta$, each score a half sum of conjugate traces. For
+$a\ge1$ the previous level gives $6\beta l^{a-1}q^b=l^a q^{b+1}$.
+Only now take the link $y$ detected above. By \eqref{eq:haar},
+$\mu[e^{X_y}F]=0$. Absolute uniform convergence and the positive-power
+bounds at the new level give
+\[
+ |\mu[F]|\le\sum_{a\ge1}\frac{|\mu[X_y^a F]|}{a!}
+ \le (e^l-1)q^{b+1}=q^{b+1}.
+\]
+This closes the induction. Taking $a=0$ proves the assertion, including
+the empty area where the path retraces itself.\done
+\par
+The twists count phases of observables. The only integration symmetry
+used in the cancellation is Haar symmetry at a single link.
+
+\newpage
+\section{Parallel transport and temporal reflection}\label{sec:open}
+With the finite-slice notation of Section~\ref{sec:finite}, let
+$A_t=a_0\cdots a_{t-1}$ pointwise at each vertex, $A_0=1$, and
+$Y_t=A_t\cdot X_t$. For fixed frames the change from $X_t$ to $Y_t$
+preserves product Haar. Simultaneous gauge invariance gives
+$S(X_t,a_t\cdot X_{t+1})=S(Y_t,Y_{t+1})$. The vacuum factors are
+unchanged. For any continuous real slice function $f$ this proves
+\begin{equation}\label{eq:transport}
+ \E_N[f(X_0)f(A_T\cdot X_T)]
+   =\pair{\psi f}{S^T(\psi f)} .
+\end{equation}
+In particular $f$ may carry open color indices.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.79cm,>=Stealth,thick,font=\small]
+\draw[teal,very thick,->] (0,0)--(5,0) node[midway,below] {$P(X_0)$};
+\draw[teal,very thick,->] (5,2.1)--(0,2.1) node[midway,above] {$P(X_T)^{-1}$};
+\draw[copper,very thick,->] (5,0)--(5,2.1) node[midway,right] {$A_T(y)$};
+\draw[copper,very thick,->] (0,2.1)--(0,0) node[midway,left] {$A_T(x)^{-1}$};
+\node at (2.5,1.05) {$R\times T$};
+\foreach \x in {0,5} \foreach \y in {0,2.1} \fill[ink] (\x,\y) circle(1.7pt);
+\node[below] at (0,0) {$x$};
+\node[below] at (5,0) {$y$};
+\end{tikzpicture}
+\par\small\emph{Figure 2.} Both temporal sides belong to the transported top path.
+\end{center}
+
+\thm{reflection}{Shifted forms}
+For every width $R$, shift $n\ge0$ and finitely supported real $(c_i)$,
+\begin{equation}\label{eq:hankel}
+ \sum_{i,j\ge0}c_i c_j w(R,i+j+n)\ge0 .
+\end{equation}
+All these means are real, and $w(R,T)=w(T,R)$.
+\pf
+Reflection across the temporal midpoint reverses the word up to cyclic
+order. It is a lattice reflection followed by an integral translation,
+even for odd $T$. Unitarity conjugates the trace on reversal.
+Theorem~\ref{th:law} therefore gives reality. Interchange of axes gives
+the stated equality, and signed permutations and translations cover
+all coordinate frames.
+
+Let $P$ be the straight spatial product from $x$ to $y$. Then
+$P(Y_T)=A_T(x)P(X_T)A_T(y)^{-1}$. The contour product in Figure~2
+is $P(X_0)P(Y_T)^*$. Its real trace is the sum of paired real
+entries and paired imaginary entries. For each of these $2k^2$ tests
+put $v_f=\psi f$ and $z_f=\sum_i c_i S^i v_f$. By
+\eqref{eq:transport} the finite real form is
+$k^{-1}\sum_f\pair{z_f}{S^nz_f}\ge0$. This computation also holds for
+a path wrapping around a torus. Each of the finitely many loop tests
+is continuous and local. Passing to the full spatial limit proves
+\eqref{eq:hankel}. The shifts zero and one are the site and link
+reflections respectively.\done
+
+\newpage
+\section{Strict positivity and the two estimators}\label{sec:slope}
+Fix $R$ and write $u_T=w(R,T)$. The two indices $0,d$ in the form
+shifted by $T$ give a positive semidefinite matrix. Its determinant
+and its value on $(1,-1)$ yield
+\begin{equation}\label{eq:mid}
+ u_{T+d}^2\le u_T u_{T+2d},\qquad 2u_{T+d}\le u_T+u_{T+2d}.
+\end{equation}
+For $d=0$ both inequalities are equalities.
+
+\thm{positive}{Two-sided area estimate}
+Equation~\eqref{eq:mainW} holds for all nonnegative integer lengths.
+\pf
+For $u_0=1$ and $u_1>0$, the case $d=1$ of \eqref{eq:mid} propagates
+$u_{t+1}\ge u_1u_t>0$. Indeed, given this inequality,
+$u_{t+2}\ge u_{t+1}^2/u_t\ge u_1u_{t+1}$.
+Degenerate loops have $u_0=1$. Apply the induction first at width one
+using Theorem~\ref{th:seed}. Then $w(R,1)=w(1,R)\ge p^R$.
+Apply it again at width $R$ to obtain $u_T\ge p^{RT}$. The upper
+bound is Theorem~\ref{th:upper}.\done
+
+\head{Discrete slopes}
+Suppose $a_0=0$, $a_n\ge cn$ and
+$b_n=a_{n+1}-a_n$ is nonincreasing. Then $a_n/n$ for $n>0$
+is the average of $b_0,\dots,b_{n-1}$ and decreases weakly to a
+finite $L\ge c$. If $b_j<L$, then
+$L(j+m)\le a_{j+m}\le a_j+mb_j$ fails for large $m$.
+Thus $L\le b_n\le a_n/n$ for $n>0$, with $L\le b_0$ too.
+Both sequences converge to $L$.
+
+\thm{potential}{Static potential}
+Define
+\[
+ F_T(R)=-T^{-1}\log w(R,T)\quad(T>0),\qquad
+ E_T(R)=-\log\frac{w(R,T+1)}{w(R,T)}\quad(T\ge0).
+\]
+Both decrease weakly in $T$ to $V(R)$, and for $T>0$,
+\begin{equation}\label{eq:energies}
+ \sigma(\beta)R\le V(R)\le E_T(R)\le F_T(R)\le E_0(R)\le(-\log p)R .
+\end{equation}
+\pf
+Only now take logarithms. For $a_T=-\log u_T$,
+\eqref{eq:mid} gives decreasing differences $E_T(R)$, and
+\eqref{eq:mainW} gives the linear lower bound and the bound on $a_1$.
+Apply the discrete argument. In particular the liminf defining the
+static potential is an ordinary limit. The forward ratios increase
+weakly to $\lambda_R=e^{-V(R)}$. Multiplication of the first $T$
+ratios gives the sharper envelope $w(R,T)\le\lambda_R^T$.
+At width zero all means equal one and all energies vanish.\done
+
+\head{Order of operations}
+Here the logarithm acts on the expectation. For instance, before the
+reality argument the formal finite-time cost uses
+$-\log|\mu[k^{-1}\tr U_{\partial(R,T)}]|$. Averaging the modulus of
+the trace would change this observable. Nor do we extract a sign from
+the area envelope. The positive seed and the two successive applications
+of log-convexity establish it before the slopes are formed.
+
+\newpage
+\section{String tension and mixed differences}\label{sec:creutz}
+\thm{tension}{Joint limit}
+The potential is discretely concave and strictly increasing.
+Its force $V(R+1)-V(R)$ decreases weakly to $\tens$, and
+\eqref{eq:mainTau} holds with $V(R)\ge\tens R$.
+\pf
+Interchanging the sides in \eqref{eq:mid} gives concavity in $R$ of
+$F_T(R)$ for every positive $T$. Pointwise limits preserve the
+second-difference inequality. Since $V(0)=0$, apply the slope argument
+to $V$ with \eqref{eq:energies}. Both the slope and the force converge,
+and every force is at least $\tens\ge5$.
+
+For $R,T>0$ put $A(R,T)=F_T(R)/R$. It decreases weakly in each
+length by symmetry, and $A(R,T)\ge V(R)/R\ge\tens$. Given
+$\epsilon>0$, choose $R_0$ with $V(R_0)/R_0<\tens+\epsilon/2$,
+then $T_0$ with $A(R_0,T_0)<\tens+\epsilon$. The entire quadrant
+$R\ge R_0$, $T\ge T_0$ has the same upper bound.\done
+
+\thm{creutz}{Creutz estimates}
+Index by the smaller pair of side lengths. For $R,T\ge0$ set
+\begin{equation}\label{eq:creutz}
+ \chi(R,T)=-\log\frac{w(R+1,T+1)w(R,T)}{w(R+1,T)w(R,T+1)}
+          =E_T(R+1)-E_T(R).
+\end{equation}
+For each fixed $R$, $\chi(R,T)\to V(R+1)-V(R)\ge\tens$. Moreover
+\[
+ \chi(R,T)\ge\tens-(E_T(R)-V(R)),\qquad
+ \sum_{j=0}^{R-1}\chi(j,T)=E_T(R)\ge\tens R .
+\]
+The sum divided by $R$ tends jointly to $\tens$. For $\su$,
+\begin{align}
+ \chi(1,T)=\chi(T,1)&\ge\log(26/25)>0 &&\text{for every }T,\label{eq:one}\\
+ \chi(R,T)&\ge\log2 &&\text{if }18\beta\,180^R\le1.\nonumber
+\end{align}
+\pf
+Equation~\eqref{eq:creutz} gives the fixed-width limit, the error bound
+by $E_T(R+1)\ge V(R+1)$, and the sum by telescoping. Its average
+lies between $\tens$ and $A(R,T)$ for positive lengths. At the
+boundary $\chi(0,T)\ge\tens$. For $c>0$ we have
+\[
+ c q^{R+1}\le p^R\quad\Longrightarrow\quad
+ \chi(R,T)\ge -(R+1)\log q+R\log p\ge\log c
+\]
+by \eqref{eq:energies}, also at $T=0$. Use Theorem~\ref{th:seed} at
+$R=1$. For the second assertion use $q\le9\beta$ and
+$2(9\beta)^{R+1}=(18\beta\,180^R)(\beta/20)^R$.\done
+\par
+Eventual positivity is pointwise in width. Neither the general finite
+interior sign nor a joint limit of individual ratios follows here.
+
+\newpage
+\section{The rectangular transfer edge}\label{sec:hankel}
+The completion used here depends only on the moments. We give the
+argument for a general strictly positive sequence $u_n$ satisfying
+all shifted forms \eqref{eq:hankel}, $u_n\le M r^n$ with $M>0$,
+$0<r\le1$, and $u_{n+1}/u_n\to r$.
+
+\thm{edge}{Hankel shift}
+There is a positive self-adjoint operator $S_u$ on a real Hilbert
+space with cyclic source $v_0$ such that
+\begin{equation}\label{eq:edge}
+ u_n=\pair{v_0}{S_u^n v_0},\quad
+ \norm{S_u}=\max\spec_{\RR} S_u=r,\qquad
+ \spec_{\RR} S_u\subset[0,r].
+\end{equation}
+\pf
+Give the finite sequences the semidefinite form
+$\pair{e_i}{e_j}=u_{i+j}$. Translation $L e_j=e_{j+1}$ is symmetric,
+and $\pair{x}{Lx}\ge0$ by shift one. For each fixed $x$,
+\[
+ \norm{L^m x}\le \sqrt M\, r^m\sum_i |x_i|r^i,\qquad
+ \norm{Lx}^2=\pair{x}{L^2x}\le\norm x\,\norm{L^2x}.
+\]
+Thus $L$ preserves the null space. Iterating gives
+$\norm{Lx}\le\norm x^{1-2^{-j}}\norm{L^{2^j}x}^{2^{-j}}$.
+Taking $j\to\infty$ yields $\norm{Lx}\le r\norm x$. Quotient by the
+null space and complete. The extension $S_u$ and the images $v_j$ of
+$e_j$ give the moment formula. For $z_j=v_j/\sqrt{u_{2j}}$ we have
+$\pair{z_j}{S_u z_j}=u_{2j+1}/u_{2j}\to r$. Hence
+\[
+ \norm{(rI-S_u)z_j}^2\le2r(r-\pair{z_j}{S_u z_j})\longrightarrow0 .
+\]
+A bounded inverse is impossible. Positivity and the norm bound finish
+the proof.\done
+
+\head{Rectangular measure}
+As a consequence of \eqref{eq:edge}, the scalar spectral theorem for
+$S_R$ gives a probability $\eta_R$ with
+$w(R,T)=\int x^T\,d\eta_R(x)$ and $\max\supp\eta_R=\lambda_R$,
+where $S_R$ denotes the shift for $u_T=w(R,T)$.
+Indeed $v_0$ is cyclic and has norm one. Alternatively a strictly
+smaller support bound would contradict the limit of $w(R,T)^{1/T}$.
+This scalar restatement follows from the operator theorem.
+
+\head{Alternating differences}
+With $M=1$, $r=\lambda_R$ and $D u_T=u_T-u_{T+1}$,
+functional calculus in \eqref{eq:edge} gives
+\[
+ (1-\lambda_R)^m u_T\le D^m u_T
+   =\pair{v_0}{S_R^T(I-S_R)^m v_0}\le u_T .
+\]
+The shifted forms for $D^m u$ are positive by inserting the same
+operator with $T$ equal to the shift and replacing $v_0$ by
+$\sum c_i S_R^i v_0$. Thus every difference is strictly positive
+for $R>0$, including strict ordinary convexity for $m=2$.
+Log-convexity remains weak. At $R=0$ the shift is the identity.
+The identification of a charged Hamiltonian or an embedding of the
+width spaces into the neutral OS space would require further work.
+
+\newpage
+\section{The physical time step}\label{sec:physical}
+Consider continuous real tests of the future, starting with the spatial
+slice at zero and including all outgoing time links from that slice.
+Write $w^+$ for this half of a field $w$ and $w^-$ for the half seen
+looking backward, with the time links reversed and inverted. Let
+$\theta_n$ start the future at slice $n$. Define
+\[
+ B_n(f,g)=\mu[f(w^-)g((\theta_n w)^+)] .
+\]
+A physical test is invariant under the simultaneous boundary change
+$X_0\mapsto b\cdot X_0$, $a_0\mapsto ba_0$ for every vertex field
+$b$, with all subsequent variables fixed.
+
+\thm{os}{Physical transfer}
+In the complexified separated completion of physical tests for $B_0$,
+time delay by one induces an injective positive self-adjoint contraction
+$T$. The vacuum $\Omega=[1]$ is fixed. With $v=[P_0]-\mu[P_0]\Omega$,
+\begin{equation}\label{eq:phys}
+ \pair{\Omega}v=0,\qquad
+ C(n)=\pair v{T^n v},\qquad 0<C(0)=\norm v^2\le1 .
+\end{equation}
+\pf
+On the torus let $A_f(X)$ be the integral of a future test over all
+layers after slice $X$ using \eqref{eq:path} with its terminal $\psi$
+and omitting the initial $\psi$. Thus $A_1=\psi$ and
+$|A_f|\le\norm f_\infty\psi$. The identity
+$S(X,a\cdot Y)=S(Y,a^{-1}\cdot X)$ reverses the past. An empty
+layer gives $S\Pi$, where $\Pi$ averages vertex gauges, an orthogonal
+projection commuting with $S$. Consequently
+\[
+ B_0^N(f,g)=\pair{A_f}{A_g},\qquad
+ B_n^N(f,g)=\pair{A_f}{(S\Pi)^n A_g}\quad(n\ge1).
+\]
+Changing the first frame shows that $A_f$ is gauge invariant for
+physical $f$. These identities hold first for finite windows. Uniform
+approximation extends the conclusions to continuous tests. To preserve
+boundary invariance in an approximation by cylinders, average each
+approximant over the boundary gauges. Only finitely many vertex
+variables enter each such average.
+
+It follows that $0\le B_1\le B_0$ as quadratic forms in the limit.
+Delay in either argument changes $B_n$ to $B_{n+1}$ by stationarity
+and the definition of reflection. The bounded form $B_1$ therefore
+represents delay by a positive self-adjoint contraction on the quotient.
+Delay preserves physical tests and fixes the constant. The spatial
+trace is physical and lives on the shared slice. Subtracting its vacuum
+part gives precisely the two means in \eqref{eq:phys} by stationarity.
+The variance is at most one. For strict positivity apply \eqref{eq:haar}
+to $(P_0-\mu[P_0])^2$ at a link of its square. Its Haar replacement
+has mean $v_k+\mu[P_0]^2>0$. It remains to justify injectivity.
+
+\newpage
+\section{Why zero has no spectral weight}\label{sec:injective}
+\noindent\emph{Proof of Theorem~\ref{th:os}, continued.}
+Injectivity must survive both the volume limit and Hilbert completion.
+We give the uniform estimate from the physical construction in
+\cite{area}. Work first in the real completion of \emph{all} half
+tests. The physical completion embeds isometrically as a closed
+subspace. For a monomial $u$ in real and imaginary coordinates of
+$X_0$ and a continuous test $g$ of the remaining half, we claim that
+for every $\epsilon>0$ there is $M_{\epsilon,u}<\infty$ such that
+\begin{equation}\label{eq:control}
+ |B_0(f,ug)|^2\le
+ (\epsilon B_0(f,f)+M_{\epsilon,u} B_1(f,f))\norm g_\infty^2
+\end{equation}
+for every physical $f$. The test $g$ may use the first temporal frame.
+
+\head{Coordinate estimate}
+At finite side put $Q(b)=\pair b{Sb}$. For a single coordinate $c$
+and $0<s\le\min(1,\beta/k)$ the kernel
+$S(X,Y)\exp(-s c(X)c(Y))$ is positive semidefinite. In the Gram
+expansion of Section~\ref{sec:finite} the coefficient of one matching
+pair has merely decreased by $s$. For $|z|\le1$,
+$|e^{-sz}-1+sz|\le(e-2)s^2\le s^2$. Testing the modified kernel
+against $b(X)b(Y)$ bounds the remainder by
+$s^2 Q(|b|)\le s^2\norm b_2^2$, hence
+\[
+ Q(cb)\le s\norm b_2^2+s^{-1}Q(b).
+\]
+Since $|c|\le1$, we can iterate. Take $s\le\epsilon/2$ at the last
+factor and use tolerance $s\epsilon/2$ on the preceding factors.
+This proves $Q(ub)\le\epsilon\norm b_2^2+M_{\epsilon,u}Q(b)$,
+with no dependence on the torus side.
+
+\head{Tail and completion}
+In the first layer for $ug$, substitute $Y'=a_0\cdot X_1$.
+This gives $A_{ug}=u S d$ where $d(Y')$ is the frame average of
+the remaining integral at $a_0^{-1}\cdot Y'$. The Perron equation
+and invariance bound $|d(Y')|\le\norm g_\infty\psi(Y')$.
+By $S^2\le S$,
+\[
+ |\pair{A_f}{u S d}|^2\le Q(u A_f)\norm g_\infty^2 .
+\]
+For physical $f$, $Q(A_f)=B_1^N(f,f)$. Pass to the limit on
+cylinders and use uniform approximation to get \eqref{eq:control}.
+
+The inequality extends by continuity in the first argument to a
+physical vector $b$. If $\pair b{Tb}=0$, let $\epsilon$ decrease to
+zero. Then $b$ is orthogonal to every $[ug]$. Their span is dense by
+Stone--Weierstrass on the compact half space. Thus $b=0$, and the
+same conclusion holds on complexification.\done
+\par
+In particular $\overline{\operatorname{ran}T}=(\ker T)^\perp$ is the
+whole physical space. This permits $0\in\spec T$.
+
+\newpage
+\section{The connected decay estimate}\label{sec:rate}
+\thm{decay}{Uniform exponential bound}
+Let $r(\beta)=196(e^{4\beta}-1)$. Then
+\begin{equation}\label{eq:rate}
+ 0<C(n)\le C(0)r(\beta)^n,\qquad 0<r(\beta)\le\tfrac12 .
+\end{equation}
+\pf
+Strict positivity follows from \eqref{eq:phys} and injectivity since
+$C(n)=\norm{T^{n/2}v}^2$. The endpoint identity
+$196(393/392-1)=1/2$ gives the numerical bound. We detail how the
+variance replaces a volume-dependent constant in the upper estimate.
+
+On the torus let $b$ be a continuous gauge-invariant real slice
+test, $u=b\psi-\pair{\psi}{b\psi}\psi$. Use the change of variables
+of \eqref{eq:transport}. The two endpoint tests are unchanged,
+so $\pair u{S^n u}$ is their covariance under the path density with
+all frames removed. For $n\ge1$ double this path independently,
+calling the slices $X_t,Y_t$. The covariance is the expectation of
+$(b(X_0)-b(Y_0))b(X_n)$.
+
+In each layer there is one score per spatial edge pairing its two
+time copies, and one per face averaging the scores at the two ends.
+Each score lies in $[-1,1]$. For corresponding scores $s,s'$ of
+the two paths, expand their joint weight as
+\[
+ e^{\beta(s+s')}=e^{-2\beta}(1+a),\qquad
+ 0\le a=e^{\beta(2+s+s')}-1\le d=e^{4\beta}-1 .
+\]
+Keep the two initial and two terminal Perron factors. In the expansion,
+call a label active when its $a$ is chosen. Conditional on the fields
+these labels are independent with probabilities $a/(1+a)\le d$.
+Join all edge-time positions of each active label. Mark every component
+meeting time zero. If no mark reaches time $n$, exchange $X,Y$
+at marked positions. Whole active supports are exchanged or fixed.
+The Haar factors and endpoint product are preserved, and the test
+changes sign. Such terms integrate to zero.
+
+With $L_N$ spatial edges per slice, a connection requires a path of
+at least $n$ distinct labels. A position has at most two neighboring
+layers. In one layer the edge label offers two positions. A spatial
+edge occurs in at most $4\cdot3$ face labels, by its place in a word
+and the other axis. Each offers at most eight positions. Thus at most
+$2(2+12\cdot8)=196$ next choices suffice. Counting prefixes of length
+$n$ bounds the connection probability by $L_N(196d)^n$. Hence
+\[
+ 0\le\pair u{S^n u}\le2\norm b_\infty^2 L_N r(\beta)^n .
+\]
+At fixed $N$ the positive spectral measure of $u$ can have no mass
+above $r(\beta)$, since mass above $r(\beta)+\delta$ would violate
+this estimate for large $n$. Thus $\pair u{S^n u}\le\norm u^2 r(\beta)^n$.
+Take $b=P_0$ and then $N\to\infty$ at fixed $n$, including the two
+one-point functions and the variance.\done
+
+\newpage
+\section{The plaquette spectral measure}\label{sec:measure}
+\thm{measure}{Transfer and energy variables}
+There is a unique finite positive measure $\nu$ supported on $[0,1]$
+with moments $C(n)$ for $n\ge0$. It is the vector measure of $v$
+for the physical step $T$,
+\begin{equation}\label{eq:nu}
+ \int f(x)\,d\nu(x)=\re\pair v{f(T)v},\qquad
+ \nu(\RR)=C(0),\qquad \nu(\{0\})=0
+\end{equation}
+for every continuous real $f$ on $\RR$. Put
+$\lambda_G=\max\supp\nu$ and let $\rho$ be the image of $\nu|_{(0,1]}$ under $x\mapsto-\log x$.
+Then $0<\lambda_G\le r(\beta)$, $\lambda_G\in\spec_{\RR}T$ and
+\begin{equation}\label{eq:rho}
+ \min\supp\rho=-\log\lambda_G,\qquad
+ \pair v{T^t v}=\int e^{-tE}\,d\rho(E)\quad(t\ge0).
+\end{equation}
+\pf
+The real continuous functional calculus on the compact spectrum of
+$T$ gives a positive functional $f\mapsto\re\pair v{f(T)v}$.
+Riesz representation followed by inclusion into $\RR$ gives $\nu$
+with support in $\spec_{\RR}T\subset[0,1]$. Powers give the moments,
+including the total mass at $n=0$. Polynomials are uniformly dense on
+$[0,1]$, so equal moments imply equal integrals of all continuous
+functions there, hence equal measures.
+
+For $\epsilon>0$ take $f_\epsilon(x)=\max(1-x/\epsilon,0)$.
+On the spectrum this lies in $[0,1]$ and $xf_\epsilon(x)\le\epsilon$.
+Thus $f_\epsilon(T)$ tends strongly to zero on the range of $T$, and
+by contraction on its closure, which is the entire space by
+Theorem~\ref{th:os}. Dominated convergence in \eqref{eq:nu} proves
+the zero-atom assertion. This step is essential for preserving the
+zeroth moment under the energy map.
+
+A positive finite measure on the compact interval with positive total
+mass has nonempty support. Its maximum is positive by the preceding
+argument. For $0<a<\lambda_G$,
+\begin{equation}\label{eq:tail}
+ 0<\nu((a,1])a^n\le C(n)\le C(0)\lambda_G^n .
+\end{equation}
+Comparison with \eqref{eq:rate} gives $\lambda_G\le r(\beta)$.
+The continuous decreasing map $x\mapsto-\log x$ on $(0,1]$
+sends the upper endpoint to the least energy in the support,
+since every relative neighborhood there has positive preimage mass.
+
+For $t>0$ use $f(x)=(\max(x,0))^t$, and at zero time use $f=1$.
+The pairing is real by self-adjointness. This proves \eqref{eq:rho}.
+The OS interpolation by powers is fixed by the integer steps, since
+positive roots are unique at rational times and the semigroup is
+strongly continuous. Only integer times are field coordinates.\done
+
+\newpage
+\section{Exact mass and critical prefactor}\label{sec:mass}
+Define $\eff(n)=-\log(C(n+1)/C(n))$ and $B(\beta)=-\log r(\beta)$.
+The definition in the formal proof is
+$m_G=\liminf_n(\log C(0)-\log C(n))/n$.
+
+\thm{mass}{The observed edge}
+We have $m_G=-\log\lambda_G$ and \eqref{eq:mainG}. More precisely,
+\begin{align}
+ &\log2\le B(\beta)\le m_G=\inf_{j\ge0}\eff(j)
+ \le\eff(n)\le\eff(0),\label{eq:m}\\
+ &C(0)\,(C(1)/C(0))^n
+ \le C(n)\le C(0)e^{-nm_G}\le C(0)2^{-n} .\label{eq:env}
+\end{align}
+The effective masses decrease weakly, and the forward ratios converge
+to $\lambda_G$. The shift built from $C$ has norm and largest spectral
+value $\lambda_G$ with squared source norm $C(0)$.
+\pf
+Every shifted form is an integral of $x^n(\sum_i c_i x^i)^2$.
+Hence $C$ is log-convex. Apply the discrete slope argument to
+$\log C(0)-\log C(n)$ using \eqref{eq:rate}. Its first differences
+are $\eff(n)$. Removing the constant from the numerator leaves
+the limit unchanged. Taking $n$th roots in \eqref{eq:tail} and
+letting $a\uparrow\lambda_G$ identifies the limit of $C(n)^{1/n}$,
+so $m_G=-\log\lambda_G$. The ratios lie between their first term and
+their limit. Multiplication proves \eqref{eq:env}. Apply
+Theorem~\ref{th:edge} with $M=C(0)$ and $r=\lambda_G$. Also
+$D^j C(n)=\int x^n(1-x)^j\,d\nu(x)>0$ for every $j,n$ since
+$\nu$ has positive mass on $(0,1/2]$.\done
+
+\thm{critical}{Sharp exponential tests}
+For every real $a$,
+\begin{align*}
+ a\le m_G &\iff \exists K\in\RR\ \forall n,\quad C(n)\le K e^{-an},\\
+ m_G\le a &\iff \forall b>a\ \exists c>0\ \forall n,\quad c e^{-bn}\le C(n).
+\end{align*}
+At the critical exponent,
+\begin{equation}\label{eq:atom}
+ \max\{c:\ c e^{-nm_G}\le C(n)\text{ for every }n\}
+ =\lim_{n\to\infty} e^{nm_G}C(n)=\nu(\{\lambda_G\}).
+\end{equation}
+\pf
+Taking logarithmic rates gives necessity of both parameter bounds.
+For sufficiency use \eqref{eq:env} in the first case and
+\eqref{eq:tail} with threshold $e^{-b}<\lambda_G$ in the second.
+For \eqref{eq:atom}, integrate $(x/\lambda_G)^n$. On the support it
+dominates the edge indicator and tends to it boundedly. The weight
+is a valid lower prefactor and the limit excludes any larger one.\done
+
+\head{Why the distinction matters}
+For uniform probability on $[0,1/2]$, the moments are
+$2^{-n}/(n+1)$. Their exponential rate is $\log2$, but the rescaled
+sequence tends to zero. This illustrates the possibility of a
+non-atomic edge without making any assertion about the edge weight
+of the Wilson plaquette.
+
+\newpage
+\section{Comparison with the tension}\label{sec:comparison}
+We compare rates as dimensionless numbers at unit lattice spacing.
+The first comparison concerns explicit functions of the coupling.
+It is useful to keep it separate from bounds on the observed rates.
+
+\thm{compare}{Uniform estimates}
+Write $\sigma_*=\sigma(\bmax)$.
+On the whole interval \eqref{eq:window},
+\begin{equation}\label{eq:sharp}
+ \sigma(\beta)-B(\beta)\le\sigma_*-\log2,\qquad
+ \frac{\sigma(\beta)}{B(\beta)}\le\frac{\sigma_*}{\log2}.
+\end{equation}
+Both are equalities at $\bmax$. For the actual rates,
+\[
+ \tens-m_G\le-\log(e^{-78\bmax}\bmax v_k)-\log2,\qquad
+ \tens\le15m_G\quad(k=3).
+\]
+\pf
+Convexity bounds $r(\beta)$ by the chord $\beta/(2\bmax)$.
+Since $q$ is linear, $\sigma-B=\log(r/q)\le\sigma_*-\log2$.
+Divide this difference bound by $B\ge\log2$ and use
+$\sigma_*-\log2>0$. The endpoint identities are immediate.
+For the actual rates, $\tens-m_G\le\log(r/p)$. Use the chord again
+and the lower bound of Theorem~\ref{th:seed} to obtain the first claim.
+For three colors,
+\[
+ r\le 196\cdot4\beta e^{4\beta}\le786\beta
+ \le 2^{14}p ,
+\]
+using $p\ge\beta/20$. Hence $\tens\le B+14\log2\le15m_G$.\done
+
+\thm{threshold}{Comparison of squares}
+The following limit holds with no restriction
+on the relative rates of growth,
+\[
+ \lim_{n,R,T\to\infty}\frac{\eff(n)}{A(R,T)}=\frac{m_G}{\tens}.
+\]
+For every fixed real $a$ we have
+\[
+ \begin{array}{ll}
+ C(n)^n<w(n,n)^a\text{ eventually} &\text{if } a<m_G/\tens,\\
+ C(n)^n>w(n,n)^a\text{ eventually} &\text{if } a>m_G/\tens .
+ \end{array}
+\]
+\pf
+Use the ordinary limits and $\tens>0$ for the quotient. The logarithm
+of $C(n)^n/w(n,n)^a$, divided by $n^2$, tends to $a\tens-m_G$.
+Its sign is eventually fixed when the limit is nonzero.\done
+
+\head{An endpoint example}
+For $\su$ at $\bmax$ we have $C(0)\ge1/21$ from the one-link
+variance comparison in Section~\ref{sec:physical}, since
+$e^{-12\beta}v_3\ge(1-12/1568)/18$. On this law,
+$0<C(3)\le C(0)/8$, $\log2\le m_G\le\eff(3)$,
+$p^6\le w(2,3)\le180^{-6}$ and $\chi(1,1)>0$.
+Theorems~\ref{th:positive}--\ref{th:edge} and
+\ref{th:os}--\ref{th:mass} on the law of Theorem~\ref{th:law}
+complete the proof of Theorem~\ref{th:main}.
+
+\newpage
+\section{Formal statements and reproducibility}\label{sec:formal}
+The proofs use Lean~4 \cite{lean} and Mathlib \cite{mathlib}. The
+following entry points are in the namespace
+\code{YangMills.OS.SpatialGraph}. Each begins with the number of
+colors and the coupling hypotheses. The instance expressing
+$k\ne0$ is automatic mathematically from $k\ge2$.
+
+\begin{center}\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Round & Revision & Modules & Principal theorem\\
+\midrule
+11 & \code{5e946e8} &208&\code{sun_3d_static_potential}\\
+12 & \code{6e3cac8} &219&\code{sun_3d_temporal_transfer}\\
+13 & \code{8973ed0} &229&\code{sun_3d_glueball_spectrum}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Counts include all project imports and overlap between rounds.
+The last count includes the separate critical-prefactor and
+continuous-time modules. Sources, dependency manifests, printed
+types, definition bodies and a statement concordance accompany the
+paper. The toolchain is Lean 4.29.0-rc6, a release candidate, with
+Mathlib pinned at \code{07642720480157414db592fa85b626dafb71355b}.
+
+\head{Reading the types}
+The law is a probability on two-sided fields. The periodic limit
+witness with identity index uses sides $N=n+2$. The structure
+\code{TemporalConfinement} extends \code{StaticConfinement}. Its
+field \code{transfer} quantifies separately over each width.
+The definition of the adjacent estimate takes the logarithm of the
+inverse norm ratio. Theorem~\ref{th:positive} justifies the forward
+form used here. Both the static potential and the tension start as
+liminfs. Their ordinary limits are conclusions.
+
+The measure parameter in \code{GlueballSpectrum} is $\nu$ in the
+transfer variable. The energy measure is its image under $-\log$.
+The separate vector-measure assertion in the last entry point links
+this same $\nu$ to the physical OS space. The statement
+\code{Review.commonLaw} in the accompanying files collects the
+principal conclusions at the last revision.
+
+\head{Proof correspondence}
+The exposition uses a single-link coupling proof of uniqueness.
+The formal development in \cite{area} uses a doubled-field expansion
+on site blocks. For alternating differences we used functional
+calculus, while the formal argument iterates a shift estimate on
+reflected forms. The elementary endpoint variance argument here
+uses the DLR comparison directly. The formal bound passes from
+periodic volumes. The correspondence concerns the statements with
+their indicated hypotheses. The kernel checks the formal terms.
+The interpretation of these terms and the mathematical exposition
+require separate review.
+
+\newpage
+\markboth{References}{}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{7pt}
+\bibitem{area} L.~Eriksson.
+The Wilson area law at strong coupling in four dimensions.
+\emph{AIRR.SCIENCE}, version 1 (2026).
+\href{https://airr.science/papers/ARR-2026-1J66B9WCZJ9CHVJS/versions/v1/}{ARR-2026-1J66B9WCZJ9CHVJS}.
+\doi{10.5281/zenodo.25160387}.
+
+\bibitem{wilson} K.~G. Wilson.
+Confinement of quarks. \emph{Physical Review D} \textbf{10} (1974),
+2445--2459. \doi{10.1103/PhysRevD.10.2445}.
+
+\bibitem{os78} K.~Osterwalder and E.~Seiler.
+Gauge field theories on a lattice. \emph{Annals of Physics} \textbf{110}
+(1978), 440--471. \doi{10.1016/0003-4916(78)90039-8}.
+
+\bibitem{luscher} M.~Lüscher.
+Construction of a selfadjoint, strictly positive transfer matrix for
+Euclidean lattice gauge theories. \emph{Communications in Mathematical
+Physics} \textbf{54} (1977), 283--292. \doi{10.1007/BF01614090}.
+
+\bibitem{seiler} E.~Seiler.
+\emph{Gauge Theories as a Problem of Constructive Quantum Field Theory
+and Statistical Mechanics}. Lecture Notes in Physics \textbf{159}.
+Springer, Berlin, 1982. \doi{10.1007/3-540-11559-5}.
+
+\bibitem{bachas} C.~Bachas.
+Concavity of the quarkonium potential. \emph{Physical Review D}
+\textbf{33} (1986), 2723--2725. \doi{10.1103/PhysRevD.33.2723}.
+
+\bibitem{creutz} M.~Creutz.
+Monte Carlo study of quantized SU(2) gauge theory.
+\emph{Physical Review D} \textbf{21} (1980), 2308--2315.
+\doi{10.1103/PhysRevD.21.2308}.
+
+\bibitem{schor} R.~S. Schor.
+Existence of glueballs in strongly coupled lattice gauge theories.
+\emph{Nuclear Physics B} \textbf{222} (1983), 71--82.
+\doi{10.1016/0550-3213(83)90609-0}.
+
+\bibitem{os} K.~Osterwalder and R.~Schrader.
+Axioms for Euclidean Green's functions.
+\emph{Communications in Mathematical Physics} \textbf{31} (1973),
+83--112. \href{https://projecteuclid.org/euclid.cmp/1103858969}{Project Euclid}.
+
+\bibitem{lean} L.~de Moura and S.~Ullrich.
+The Lean 4 theorem prover and programming language.
+In \emph{Automated Deduction, CADE 28}, Lecture Notes in Computer Science
+\textbf{12699}, Springer, 2021, 625--635.
+\doi{10.1007/978-3-030-79876-5_37}.
+
+\bibitem{mathlib} The mathlib Community.
+The Lean mathematical library. In \emph{Certified Programs and Proofs},
+CPP 2020, ACM, 2020, 367--381. \doi{10.1145/3372885.3373824}.
+\end{thebibliography}
+\end{document}

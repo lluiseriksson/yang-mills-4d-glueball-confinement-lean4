@@ -1,0 +1,36 @@
+name: verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+            sudo apt-get update || true
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          pdftotext -v 2>&1 | head -1
+          python -m pip install --upgrade pip
+          python -m pip install "pytest>=8"
+      - name: Zero-float exact verifier
+        run: python3 -W error verify/verify_zero_float.py
+      - name: Test suite
+        run: pytest -W error
+      - name: Package check (18 theorems, PDF, Lean evidence, manifest)
+        run: python3 -W error verify/check_package.py
+      - name: Strict SHA-256 manifest
+        run: sha256sum --strict --quiet --check SHA256SUMS && wc -l SHA256SUMS

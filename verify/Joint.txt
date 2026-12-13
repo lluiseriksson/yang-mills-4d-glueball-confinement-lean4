@@ -1,0 +1,32 @@
+Review.commonLaw {k : ℕ} [NeZero k] {β : ℝ} (hk : 2 ≤ k) (hb : 0 < β) (hw : β ≤ Real.log (393 / 392) / 4) :
+  ∃ μ,
+    ∃ (L : Limit hb id μ),
+      ∃ ν,
+        (∀ (η : ProbabilityMeasure (Config k)), DLR β η ↔ η = μ) ∧
+          DLR β μ ∧
+            Hypercubic μ ∧
+              RectangleBounds β μ ∧
+                TemporalConfinement β μ ∧
+                  (∀ (R : ℕ),
+                      Tendsto (finitePotential μ R) atTop (𝓝 (staticPotential μ R)) ∧
+                        Tendsto (effectivePotential μ R) atTop (𝓝 (staticPotential μ R)) ∧
+                          LoopTransfer μ R ∧ ∀ᶠ (T : ℕ) in atTop, 0 < creutzRatio μ R T) ∧
+                    5 ≤ stringTensionBound β ∧
+                      stringTensionBound β ≤ stringTension μ ∧
+                        stringTension μ ≤ -Real.log (plaquetteMean μ) ∧
+                          Tendsto (fun p => areaRate μ p.1 p.2) atTop (𝓝 (stringTension μ)) ∧
+                            GlueballSpectrum β μ ν ∧
+                              Real.log 2 ≤ glueballMass μ ∧
+                                IsLeast (Measure.map (fun x => -Real.log x) ν).support (glueballMass μ) ∧
+                                  Tendsto (effectiveMass (plaquetteCov μ)) atTop (𝓝 (glueballMass μ)) ∧
+                                    ∃ H x x_1,
+                                      ∃ (x_2 : CompleteSpace H),
+                                        ∃ A,
+                                          EuclideanOS A L ∧
+                                            YangMills.OS.VectorMeasure (osTransfer (A.system L).toOSData 1)
+                                                (A.excitation L) ν ∧
+                                              glueballEdge μ ∈ spectrum ℝ (osTransfer (A.system L).toOSData 1)
+'Review.commonLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Review.threeColors {β : ℝ} (hb : 0 < β) (hw : β ≤ areaEndpoint) {μ : ProbabilityMeasure (Config 3)} (h : DLR β μ) :
+  (∀ (T : ℕ), Real.log (26 / 25) ≤ creutzRatio μ 1 T) ∧ stringTension μ ≤ 15 * glueballMass μ
+'Review.threeColors' depends on axioms: [propext, Classical.choice, Quot.sound]

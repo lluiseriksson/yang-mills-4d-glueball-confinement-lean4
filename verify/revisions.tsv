@@ -1,0 +1,3 @@
+R11	5e946e80f28fb5cc95c38332e1d2714cfb58b8ae	spine-m3-r11-static-potential	YangMills.OS.WilsonConfinement	208	72	52	64
+R12	6e3cac8a087bd2891abdb0b0fb7d808ce1246220	spine-m3-r12-creutz-spectral	YangMills.OS.WilsonTemporalTransfer	219	63	13	46
+R13	8973ed033015c4b0211203d773fe1f71bee262e1	spine-m3-r13-glueball-spectrum	YangMills.OS.WilsonGlueballOS,YangMills.OS.WilsonGlueballEdge,YangMills.OS.OSVectorLaplace	229	83	23	27

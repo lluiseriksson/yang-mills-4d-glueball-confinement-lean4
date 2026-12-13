@@ -1,0 +1,1 @@
+'YangMills.OS.SpatialGraph.sun_3d_glueball_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
